@@ -10,6 +10,7 @@ ScavTrap::ScavTrap(): ClapTrap()
 
 ScavTrap::ScavTrap(std::string name): ClapTrap(name)
 {
+	std::cout << "ScavTrap: Parameter constructor called\n";
 	hitPoint = 100;
 	energyPoint = 50;
 	attackDamage = 20;
@@ -29,7 +30,7 @@ ScavTrap::~ScavTrap() { std::cout << "ScavTrap: Destructor called\n"; }
 void	ScavTrap::attack(const std::string& target)
 {
 	if (!hitPoint)
-		std::cout << "Has died\n";
+		std::cout << "ScavTrap: Has died\n";
 	else if (energyPoint)
 	{
 		energyPoint--;
@@ -44,5 +45,5 @@ void	ScavTrap::guardGate()
 	if (hitPoint)
 		std::cout << "ScavTrap is now in Gate keeper mode.\n";
 	else
-		std::cout << name + " is Dead\n";
+		std::cout << "ScavTrap: " << name + " is Dead\n";
 }
