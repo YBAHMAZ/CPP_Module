@@ -13,4 +13,4 @@ Dog&	Dog::operator=(const Dog& obj)
 
 Dog::~Dog() { std::cout << "Dog: Destructor called\n"; }
 
-void	Dog::makeSound() const { std::cout << "Haow Haow Haow\n"; }
+void	Dog::makeSound() const { std::cout << "Dog: Haow Haow Haow\n"; }

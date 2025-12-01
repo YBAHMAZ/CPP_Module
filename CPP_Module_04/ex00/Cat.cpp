@@ -13,4 +13,4 @@ Cat&	Cat::operator=(const Cat& obj)
 
 Cat::~Cat() { std::cout << "Cat: Destructor called\n"; }
 
-void	Cat::makeSound() const { std::cout << "Meow Meow Meow\n"; }
+void	Cat::makeSound() const { std::cout << "Cat: Meow Meow Meow\n"; }
