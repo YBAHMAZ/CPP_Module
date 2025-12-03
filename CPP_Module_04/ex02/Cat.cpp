@@ -16,8 +16,11 @@ Cat&	Cat::operator=(const Cat& obj)
 {
 	Animal::operator=(obj);
 	std::cout << "Cat: Copy assignment operator called\n";
-	delete brainCat;
-	brainCat = new Brain(*obj.brainCat);
+	if (this != &obj)
+	{
+		delete brainCat;
+		brainCat = new Brain(*obj.brainCat);
+	}
 	return *this;
 }
 

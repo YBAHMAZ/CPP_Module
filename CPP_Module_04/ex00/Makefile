@@ -2,11 +2,11 @@ NAME = animal
 
 FLAG = -Wextra -Werror -Wall -std=c++98
 
-SRC = Animal.cpp  Cat.cpp  main.cpp  Dog.cpp
+SRC = Animal.cpp  Cat.cpp  main.cpp  Dog.cpp WrongAnimal.cpp  WrongCat.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
-HDR = Animal.hpp Dog.hpp Cat.hpp
+HDR = Animal.hpp Dog.hpp Cat.hpp WrongAnimal.hpp  WrongCat.hpp
 
 all: $(NAME)
 
