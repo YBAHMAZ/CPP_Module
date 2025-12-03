@@ -5,7 +5,7 @@ Brain::Brain()
 	int	i = -1;
 
 	while (++i < 100)
-		ideas[i] = "Nothing";
+		ideas[i] = "";
 	std::cout << "Brain: Default constructor called\n";
 }
 

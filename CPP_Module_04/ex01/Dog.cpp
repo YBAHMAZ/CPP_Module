@@ -32,6 +32,15 @@ Dog::~Dog()
 
 void	Dog::makeSound() const { std::cout << "Dog: Haow Haow Haow\n"; }
 
-void	Dog::setIdea(int index, std::string idea) { brainDog->ideas[index] = idea; }
+void	Dog::setIdea(int index, std::string idea) const
+{
+	if (index >= 0 && index < 100)
+		brainDog->ideas[index] = idea;
+}
 
-std::string	Dog::getIdea(int index) const { return brainDog->ideas[index]; }
+std::string	Dog::getIdea(int index) const
+{
+	if (index >= 0 && index < 100)
+		return brainDog->ideas[index];
+	return "";
+}

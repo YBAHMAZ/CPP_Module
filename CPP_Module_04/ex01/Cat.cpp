@@ -32,6 +32,16 @@ Cat::~Cat()
 
 void	Cat::makeSound() const { std::cout << "Cat: Meow Meow Meow\n"; }
 
-void	Cat::setIdea(int index, std::string idea) { brainCat->ideas[index] = idea; }
+void	Cat::setIdea(int index, std::string idea) const
+{
+	if (index >= 0 && index < 100)
+		brainCat->ideas[index] = idea;
+}
 
-std::string	Cat::getIdea(int index) const { return brainCat->ideas[index]; }
+std::string	Cat::getIdea(int index) const
+{
+	if (index >= 0 && index < 100)
+		return brainCat->ideas[index];
+	else
+		return "";
+}

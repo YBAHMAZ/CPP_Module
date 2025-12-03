@@ -14,7 +14,7 @@ class Dog: public Animal
 		Dog& operator=(const Dog& obj);
 		~Dog();
 		void	makeSound() const;
-		void	setIdea(int index, std::string idea);
+		void	setIdea(int index, std::string idea) const;
 		std::string	getIdea(int index) const ;
 
 };

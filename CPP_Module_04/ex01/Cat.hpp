@@ -14,7 +14,7 @@ class Cat: public Animal
 		Cat& operator=(const Cat& obj);
 		~Cat();
 		void	makeSound() const;
-		void	setIdea(int index, std::string idea);
+		void	setIdea(int index, std::string idea) const;
 		std::string	getIdea(int index) const ;
 };
 
