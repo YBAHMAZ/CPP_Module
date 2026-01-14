@@ -1,4 +1,4 @@
-#include "Form.hpp"
+#include "AForm.hpp"
 
 Bureaucrat::Bureaucrat(): name("NONE"), grade(100) {}
 
@@ -40,7 +40,7 @@ void	Bureaucrat::decrementGrade()
 	grade++;
 }
 
-void	Bureaucrat::signForm(Form& F)
+void	Bureaucrat::signForm(AForm& F)
 {
 	try
 	{

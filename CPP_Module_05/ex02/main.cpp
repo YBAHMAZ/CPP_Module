@@ -1,19 +1,10 @@
-#include "Form.hpp"
+#include "PresidentialPardonForm.hpp"
 
 int main()
 {
-	try
-	{
-		Bureaucrat	b1("Youssef", 10);
-		Form		f1("Ayoub", 10, 70);
+	PresidentialPardonForm	P("Youssef");
 
-		b1.signForm(f1);
-		std::cout << f1;
-	}
-	catch(std::exception& e)
-	{
-		std::cerr << "Error: " << e.what() << std::endl;
-		return 1;
-	}
-	return 0;
+	std::cout << P.getName()<< std::endl;
+	std::cout << P.getGradeSign()<< std::endl;
+	std::cout << P.getGradeExecute() << std::endl;
 }
