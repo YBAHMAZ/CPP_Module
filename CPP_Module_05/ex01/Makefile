@@ -1,17 +1,17 @@
 NAME = form
 
-FLAG = -Wextra -Werror -Wall -std=c++98
+FLAG = -Wextra -Wall -Werror -std=c++98
 
-SRC = Bureaucrat.cpp main.cpp Form.cpp
+SRC = main.cpp Bureaucrat.cpp Form.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
 
-$(NAME) : $(OBJ)
+$(NAME): $(OBJ)
 	c++ $(FLAG) $^ -o $@
 
-HDR = Form.hpp Bureaucrat.hpp
+HDR = Bureaucrat.hpp Form.hpp
 
 %.o: %.cpp $(HDR)
 	c++ $(FLAG) -c $< -o $@
@@ -19,7 +19,7 @@ HDR = Form.hpp Bureaucrat.hpp
 clean:
 	rm -f $(OBJ)
 
-fclean : clean
+fclean: clean
 	rm -f $(NAME)
 
-re : fclean all
+re: fclean all

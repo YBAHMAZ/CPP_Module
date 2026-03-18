@@ -1,52 +1,52 @@
 #include "AForm.hpp"
 
-AForm::AForm(): name("NONE"), gradeSign(70), gradeExecute(100), isSign(false) {}
+AForm::AForm(): name("NONE"), isSigned(false), gradeSign(70), gradeExec(100) {}
 
-AForm::AForm(std::string name, int gSign, int gExecute): name(name), gradeSign(gSign), gradeExecute(gExecute) { checkGrade(); }
-
-AForm::~AForm() {}
-
-AForm::AForm(const AForm& obj) : name(obj.name), gradeSign(obj.gradeSign), gradeExecute(obj.gradeExecute), isSign(obj.isSign) {}
-
-AForm&	AForm::operator=(const AForm& obj)
-{ 
-	new (this) AForm(obj);
-	return *this;
-}
+AForm::AForm(std::string name, int gSign, int gExecute): name(name), isSigned(false), gradeSign(gSign), gradeExec(gExecute) { checkGrade(); }
 
 void	AForm::checkGrade() const
 {
-	if (gradeExecute < 1 || gradeSign < 1)
+	if (gradeSign < 1 || gradeExec < 1)
 		throw GradeTooHighException();
-	else if (gradeExecute > 150 || gradeSign > 150)
+	if (gradeSign > 150 || gradeExec > 150)
 		throw GradeTooLowException();
 }
 
-std::string	AForm::getName() const { return name; }
+AForm::~AForm() {}
 
-int			AForm::getGradeSign() const { return gradeSign; }
+AForm::AForm(const AForm& obj) : name(obj.name), isSigned(obj.isSigned), gradeSign(obj.gradeSign), gradeExec(obj.gradeExec) {}
 
-int			AForm::getGradeExecute() const { return gradeExecute; }
-
-bool		AForm::getIsSign() const { return isSign; }
-
-void		AForm::beSigned(const Bureaucrat& B)
-{
-	if (B.getGrade() <= this->gradeSign)
-		this->isSign = true;
-	else
-		throw GradeTooLowException();
+AForm&	AForm::operator=(const AForm& obj)
+{ 
+	isSigned = obj.isSigned;
+	return *this;
 }
 
 const char*	AForm::GradeTooHighException::what() const throw() { return ("Too Hight"); }
 
 const char*	AForm::GradeTooLowException::what() const throw() { return ("Too Low"); }
 
+std::string	AForm::getName() const { return name; }
+
+int			AForm::getGradeSign() const { return gradeSign; }
+
+int			AForm::getGradeExecute() const { return gradeExec; }
+
+bool		AForm::getIsSign() const { return isSigned; }
+
 std::ostream&	operator<<(std::ostream& out, const AForm& obj)
 {
-	std::cout << "name: " << obj.getName() << std::endl;
-	std::cout << "isSign: " << obj.getIsSign() << std::endl;
-	std::cout << "gradeSign: " << obj.getGradeSign() << std::endl;
-	std::cout << "gradeExecute: " << obj.getGradeExecute() << std::endl;
+	std::cout << "name: " << obj.getName() << "\n";
+	std::cout << "isSign: " << obj.getIsSign() << "\n";
+	std::cout << "gradeSign: " << obj.getGradeSign() << "\n";
+	std::cout << "gradeExecute: " << obj.getGradeExecute() << "\n";
 	return out;
+}
+
+void		AForm::beSigned(const Bureaucrat& b)
+{
+	if (b.getGrade() < this->getGradeSign())
+		this->isSigned = true;
+	else
+		throw GradeTooLowException();
 }

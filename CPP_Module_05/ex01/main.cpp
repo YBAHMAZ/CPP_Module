@@ -4,16 +4,24 @@ int main()
 {
 	try
 	{
-		Bureaucrat	b1("Youssef", 10);
-		Form		f1("Ayoub", 10, 70);
+		Bureaucrat b("Ayoub", 10);
+		Form f("Youssef", 15, 3);
 
-		b1.signForm(f1);
-		std::cout << f1;
+		b.signForm(f);
+
+		Form o;
+		o = f;
+		std::cout << o;
+		b.decrementGrade();
+		b.decrementGrade();
+		b.decrementGrade();
+		b.decrementGrade();
+		b.decrementGrade();
+		b.signForm(o);
 	}
-	catch(std::exception& e)
+	catch (std::exception &e)
 	{
-		std::cerr << "Error: " << e.what() << std::endl;
+		std::cout << "Error: " << e.what() << "\n";
 		return 1;
 	}
-	return 0;
 }

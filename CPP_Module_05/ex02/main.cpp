@@ -1,10 +1,20 @@
+#include "ShrubberyCreationForm.hpp"
+#include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
 
 int main()
 {
-	PresidentialPardonForm	P("Youssef");
+	try
+	{
+		ShrubberyCreationForm obj("P1");
+		Bureaucrat B("Bureau", 137);
 
-	std::cout << P.getName()<< std::endl;
-	std::cout << P.getGradeSign()<< std::endl;
-	std::cout << P.getGradeExecute() << std::endl;
+		obj.beSigned(B);
+		B.executeForm(obj);
+	}
+	catch (std::exception &e)
+	{
+		std::cout << "Error: " << e.what() << "\n";
+		return 1;
+	}
 }

@@ -1,5 +1,5 @@
-#ifndef BUREACRAT_HPP
-#define BUREACRAT_HPP
+#ifndef BUREAUCRAT_HPP
+#define BUREAUCRAT_HPP
 
 #include <iostream>
 
@@ -12,25 +12,25 @@ class Bureaucrat
 		int					grade;
 		void				checkGrade() const;
 	public:
+		Bureaucrat(std::string name, int grade);
 		Bureaucrat();
 		~Bureaucrat();
-		Bureaucrat(std::string name, int grade);
-		Bureaucrat (const Bureaucrat& obj);
-		Bureaucrat& operator=(const Bureaucrat& obj);
+		Bureaucrat(const Bureaucrat& obj);
+		Bureaucrat&	operator=(const Bureaucrat& obj);
 		std::string	getName() const;
 		int			getGrade() const;
 		void		incrementGrade();
 		void		decrementGrade();
-		void		signForm(Form& F);
+		void		signForm(Form& f);
 		class GradeTooHighException: public std::exception
 		{
 			public:
-				const char*	what() const throw();
+				const char* what() const throw();
 		};
 		class GradeTooLowException: public std::exception
 		{
 			public:
-				const char*	what() const throw();
+				const char* what() const throw();
 		};
 };
 

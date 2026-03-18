@@ -1,14 +1,14 @@
 NAME = bureaucrat
 
-FLAG = -Wextra -Werror -Wall -std=c++98
+FLAG = -Wextra -Wall -Werror -std=c++98
 
-SRC = Bureaucrat.cpp  main.cpp
+SRC = main.cpp Bureaucrat.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
 all: $(NAME)
 
-$(NAME) : $(OBJ)
+$(NAME): $(OBJ)
 	c++ $(FLAG) $^ -o $@
 
 %.o: %.cpp Bureaucrat.hpp
@@ -17,7 +17,7 @@ $(NAME) : $(OBJ)
 clean:
 	rm -f $(OBJ)
 
-fclean : clean
+fclean: clean
 	rm -f $(NAME)
 
-re : fclean all
+re: fclean all

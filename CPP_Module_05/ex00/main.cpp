@@ -2,22 +2,18 @@
 
 int main()
 {
-	try
-	{
-		Bureaucrat	obj;
-		Bureaucrat	obj1("Ayoub", 150);
+	try {
+		Bureaucrat b("Youssef",  2);
+		Bureaucrat c;
 
-		std::cout << obj << std::endl;
-		std::cout << obj1 << std::endl;
-		obj1.incrementGrade();
-		std::cout << obj1 << std::endl;
-		obj1.decrementGrade();
-		std::cout << obj1 << std::endl;
+		std::cout << c << "\n";
+		b.incrementGrade();
+		std::cout << b << "\n";
+		c.decrementGrade();
 	}
-	catch(std::exception& e)
+	catch (std::exception& e)
 	{
-		std::cerr << "Error: " << e.what() << std::endl;
+		std::cout << "Error: " << e.what() << "\n";
 		return 1;
 	}
-	return 0;
 }

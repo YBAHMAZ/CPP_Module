@@ -1,5 +1,5 @@
-#ifndef	AFORM_HPP
-#define	AFORM_HPP
+#ifndef FORM_HPP
+#define FORM_HPP
 
 #include "Bureaucrat.hpp"
 
@@ -7,9 +7,9 @@ class AForm
 {
 	private:
 		const std::string	name;
+		bool				isSigned;
 		const int			gradeSign;
-		const int			gradeExecute;
-		bool				isSign;
+		const int			gradeExec;
 		void				checkGrade() const;
 	public:
 		AForm();
@@ -17,11 +17,12 @@ class AForm
 		~AForm();
 		AForm (const AForm& obj);
 		AForm& operator=(const AForm& obj);
-		std::string	getName() const;
-		int			getGradeSign() const;
-		int			getGradeExecute() const;
-		void		beSigned(const Bureaucrat& obj);
-		bool		getIsSign() const;
+		std::string		getName() const;
+		int				getGradeSign() const;
+		int				getGradeExecute() const;
+		bool			getIsSign() const;
+		void			beSigned(const Bureaucrat& obj);
+		virtual void	execute(Bureaucrat const & executor) const = 0;
 		class GradeTooHighException: public std::exception
 		{
 			public:
@@ -34,6 +35,6 @@ class AForm
 		};
 };
 
-std::ostream&	operator<<(std::ostream& out, const AForm& obj);
+std::ostream& operator<<(std::ostream& out,const AForm& obj);
 
 #endif
