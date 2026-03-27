@@ -1,0 +1,18 @@
+#ifndef SCALARCONVERTER_HPP
+#define SCALARCONVERTER_HPP
+
+#include <iostream>
+#include <cstdlib>
+#include <sstream>
+
+class ScalarConverter
+{
+	public:
+		ScalarConverter();
+		~ScalarConverter();
+		ScalarConverter(const ScalarConverter& obj);
+		ScalarConverter& operator=(const ScalarConverter& obj);
+		static void	convert(std::string str);
+};
+
+#endif
