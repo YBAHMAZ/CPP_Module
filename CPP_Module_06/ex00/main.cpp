@@ -2,14 +2,15 @@
 
 int main(int ac, char const *av[])
 {
-	if (ac != 2)
-		return (std::cerr << "Must Be two arguments\n", 1);
-	// std::stringstream ss(av[1]);
-	// int	nbr;
-
-	// ss>>nbr;
-	// std::cout << nbr << std::endl;
-	// std::cout << static_cast<char>(nbr) << std::endl;
-	ScalarConverter::convert(av[1]);
+	try 
+	{
+		if (ac != 2)
+			throw std::runtime_error("Must Be two arguments");
+		ScalarConverter::convert(av[1]);
+	}
+	catch (std::exception& e)
+	{
+		std::cout << "Error: " << e.what() << "\n";
+	}
 	return (0);
 }

@@ -2,13 +2,14 @@
 
 int main()
 {
+	std::string	names[3] = {"robotomy request", "presidential pardon", "shrubbery creation"};
 	Intern someRandomIntern;
 	AForm *rrf;
 
-	rrf = someRandomIntern.makeForm("robotomy request", "Bender");
+	rrf = someRandomIntern.makeForm(names[2], "Flash");
 	try
 	{
-		Bureaucrat B("Youssef", 40);
+		Bureaucrat B("Youssef", 4);
 		if (rrf)
 		{
 			std::cout << *rrf;
@@ -24,11 +25,3 @@ int main()
 		return 1;
 	}
 }
-
-
-// 2+1                    6
-// 2-1                    4
-// 8+10-12                13
-// 2                      3
-// -1                     1
-// 30+9+1-30              15

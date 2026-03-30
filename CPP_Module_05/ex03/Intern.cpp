@@ -20,29 +20,29 @@ AForm*	Intern::makeForm(std::string nameForm, std::string target)
 	std::string	namesArr[3] = {"robotomy request", "presidential pardon", "shrubbery creation"};
 	AForm*		(Intern::*p[3])(std::string&) = {&Intern::getRobotomy, &Intern::getPresidential, &Intern::getShrubbery};
 
-	while (i < 3)
-	{
-		if (nameForm == namesArr[i])
-		{
-			std::cout << "Intern creates " << target << "\n";
-			return (this->*p[i])(target);
-		}
-		i++;
-	}
-	std::cout << "There is no form name it: " << nameForm << "\n";
-	return NULL;
-	//switch (i)
+	//while (i < 3)
 	//{
-	//	case 0:
-	//		return obj[i];
-	//		break;
-	//	case 1:
-	//		return obj[i];
-	//		break;
-	//	case 2:
-	//		return obj[i];
-	//		break;
-	//	default:
-	//		return NULL;
+	//	if (nameForm == namesArr[i])
+	//	{
+	//		std::cout << "Intern creates " << target << "\n";
+	//		return (this->*p[i])(target);
+	//	}
+	//	i++;
 	//}
+	//std::cout << "There is no form name it: " << nameForm << "\n";
+	//return NULL;
+	while (i < 3 && nameForm != namesArr[i])
+		i++;
+	switch (i)
+	{
+		case 0:
+			return (this->*p[i])(target);
+		case 1:
+			return (this->*p[i])(target);
+		case 2:
+			return (this->*p[i])(target);
+		default:
+			std::cout << "There is no form name it: " << nameForm << "\n";
+	}
+	return NULL;
 }
