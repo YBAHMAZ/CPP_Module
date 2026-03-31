@@ -55,7 +55,7 @@ void	Bureaucrat::signForm(AForm& f)
 		f.beSigned(*this);
 		std::cout << this->getName() << " signed " << f.getName() << "\n";
 	}
-	catch(const std::exception& e)
+	catch(std::exception& e)
 	{
 		std::cout << this->getName() << " couldn't sign " << f.getName() << " because " << e.what() << "\n";
 	}
@@ -68,7 +68,7 @@ void	Bureaucrat::executeForm(AForm const & form) const
 		form.execute(*this);
 		std::cout << this->getName() << " executed " << form.getName() << '\n';
 	}
-	catch(const std::exception& e)
+	catch(std::exception& e)
 	{
 		std::cout << "Failed execute because: " << e.what() << '\n';
 	}
