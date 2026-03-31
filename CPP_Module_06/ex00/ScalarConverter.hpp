@@ -4,7 +4,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <sstream>
-#include <limits>
+#include <climits>
 
 class ScalarConverter
 {
