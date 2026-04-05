@@ -14,7 +14,7 @@ class AForm
 	public:
 		AForm();
 		AForm(std::string name, int gSign, int gExecute);
-		~AForm();
+		virtual ~AForm();
 		AForm (const AForm& obj);
 		AForm& operator=(const AForm& obj);
 		std::string		getName() const;

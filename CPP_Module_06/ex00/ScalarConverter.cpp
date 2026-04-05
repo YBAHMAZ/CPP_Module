@@ -8,6 +8,20 @@ ScalarConverter& ScalarConverter::operator=(const ScalarConverter& obj) { (void)
 
 ScalarConverter::~ScalarConverter() {}
 
+bool	is_double(std::string str)
+{
+	std::stringstream	ss(str);
+	double				nbrD;
+	float				nbrF;
+	int					nbrI;
+
+	ss >> nbrD;
+	if (ss.fail())
+		return (false);
+	
+	return true;
+}
+
 bool	is_float(std::string str)
 {
 	std::stringstream	ss(str);
@@ -21,9 +35,8 @@ bool	is_float(std::string str)
 	ss >> end;
 	if (end != "f" || (str.find("e") == -1UL && str.find(".") == -1UL))
 		return (false);
-	ss.clear();
-	ss.str(str);
-	ss >> nbrI;
+	double	d = atof(str.c_str());
+	nbrI = static_cast<int>(d);
 	if (-128 > nbrI || nbrI > 127)
 		std::cout << "char: impossible\n";
 	else if (isprint(nbrI))
@@ -32,7 +45,7 @@ bool	is_float(std::string str)
 		std::cout << "char: Non printable\n";
 
 
-	if (ss.fail())
+	if (d > INT_MAX || d < INT_MIN)
 		std::cout << "int: impossible\n";
 	else
 		std::cout << "int: " << nbrI << "\n";
@@ -110,6 +123,8 @@ void	ScalarConverter::convert(std::string str)
 		std::cout << "Int Done\n";
 	else if (is_float(str))
 		std::cout << "Float Done\n";
+	else if (is_double(str))
+		std::cout << "Double Done\n";
 	else
 		std::cout << "Fail\n";
 }
