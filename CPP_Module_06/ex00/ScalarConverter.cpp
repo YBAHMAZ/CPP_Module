@@ -16,9 +16,39 @@ bool	is_double(std::string str)
 	int					nbrI;
 
 	ss >> nbrD;
-	if (ss.fail())
+	if (ss.fail() || !ss.eof() || (str.find("e") == -1UL && str.find(".") == -1UL))
 		return (false);
-	
+	nbrI = static_cast<int>(nbrD);
+	if (-128 > nbrI || nbrI > 127)
+		std::cout << "char: impossible\n";
+	else if (isprint(nbrI))
+		std::cout << "char: " << static_cast<char>(nbrI) << "\n";
+	else
+		std::cout << "char: Non printable\n";
+
+	if (nbrD > INT_MAX || nbrD < INT_MIN)
+		std::cout << "int: impossible\n";
+	else
+		std::cout << "int: " << nbrI << "\n";
+	//ss.clear();
+	//ss.str(str);
+	//ss >> nbrF;
+	nbrF = static_cast<float>(nbrD);
+	if (nbrD > FLT_MAX || nbrD < FLT_MIN)
+	{
+		std::cout << "float: impossible\n";
+		std::cout << "double: " << nbrD << "\n";
+	}
+	else if (nbrF - nbrI == 0)
+	{
+		std::cout << "float: " << nbrF << ".0f\n";
+		std::cout << "double: " << nbrD << ".0\n";
+	}
+	else
+	{
+		std::cout << "float: " << nbrF << "f\n";
+		std::cout << "double: " << nbrD << "\n";
+	}
 	return true;
 }
 
@@ -53,12 +83,12 @@ bool	is_float(std::string str)
 
 	if (nbrF - nbrI == 0)
 	{
-		std::cout << "float: " << static_cast<float>(nbrF) << ".0f\n";
+		std::cout << "float: " << nbrF << ".0f\n";
 		std::cout << "double: " << static_cast<double>(nbrF) << ".0\n";
 	}
 	else
 	{
-		std::cout << "float: " << static_cast<float>(nbrF) << "f\n";
+		std::cout << "float: " << nbrF << "f\n";
 		std::cout << "double: " << static_cast<double>(nbrF) << "\n";
 	}
 	return (true);

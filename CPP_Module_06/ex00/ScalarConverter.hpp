@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <sstream>
 #include <climits>
+#include <cfloat>
 
 class ScalarConverter
 {
