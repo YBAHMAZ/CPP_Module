@@ -6,10 +6,10 @@ int main()
 		Bureaucrat b("Youssef",  2);
 		Bureaucrat c;
 
-		std::cout << c << "\n";
 		b.incrementGrade();
 		std::cout << b << "\n";
 		c.decrementGrade();
+		std::cout << c << "\n";
 	}
 	catch (std::exception& e)
 	{

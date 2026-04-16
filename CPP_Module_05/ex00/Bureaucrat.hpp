@@ -8,13 +8,13 @@ class Bureaucrat
 	private:
 		const std::string	name;
 		int					grade;
-		void				checkGrade() const;
 	public:
 		Bureaucrat(std::string name, int grade);
 		Bureaucrat();
 		~Bureaucrat();
 		Bureaucrat(const Bureaucrat& obj);
 		Bureaucrat&	operator=(const Bureaucrat& obj);
+		void		checkGrade() const;
 		std::string	getName() const;
 		int			getGrade() const;
 		void		incrementGrade();

@@ -45,7 +45,7 @@ std::ostream&	operator<<(std::ostream& out, const AForm& obj)
 
 void		AForm::beSigned(const Bureaucrat& b)
 {
-	if (b.getGrade() < this->getGradeSign())
+	if (b.getGrade() <= this->getGradeSign())
 		this->isSigned = true;
 	else
 		throw GradeTooLowException();

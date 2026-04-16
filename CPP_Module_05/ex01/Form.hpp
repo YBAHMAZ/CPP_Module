@@ -10,13 +10,13 @@ class Form
 		bool				isSigned;
 		const int			gradeSign;
 		const int			gradeExec;
-		void				checkGrade() const;
 	public:
 		Form();
 		Form(std::string name, int gSign, int gExecute);
 		~Form();
 		Form (const Form& obj);
 		Form& operator=(const Form& obj);
+		void		checkGrade() const;
 		std::string	getName() const;
 		int			getGradeSign() const;
 		int			getGradeExecute() const;

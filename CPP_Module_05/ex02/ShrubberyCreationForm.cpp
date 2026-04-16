@@ -17,6 +17,8 @@ ShrubberyCreationForm& ShrubberyCreationForm::operator=(const ShrubberyCreationF
 void	ShrubberyCreationForm::asciiTreesFile() const
 {
 	std::ofstream	file((getName() + "_shrubbery").c_str());
+	if (file.fail())
+		throw std::runtime_error("Can not open file");
 	std::string		asciiTrees = 
 	"            *\n"
 	"           *+*\n"
@@ -35,6 +37,7 @@ void	ShrubberyCreationForm::asciiTreesFile() const
 	"     /_____________\\\n";
 
 	file << asciiTrees;
+	file.close();
 }
 
 void	ShrubberyCreationForm::execute(Bureaucrat const & executor) const

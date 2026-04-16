@@ -10,13 +10,13 @@ class AForm
 		bool				isSigned;
 		const int			gradeSign;
 		const int			gradeExec;
-		void				checkGrade() const;
 	public:
 		AForm();
 		AForm(std::string name, int gSign, int gExecute);
 		virtual ~AForm();
 		AForm (const AForm& obj);
 		AForm& operator=(const AForm& obj);
+		void			checkGrade() const;
 		std::string		getName() const;
 		int				getGradeSign() const;
 		int				getGradeExecute() const;
