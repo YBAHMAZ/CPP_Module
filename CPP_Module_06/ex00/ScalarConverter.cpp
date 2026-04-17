@@ -30,9 +30,6 @@ bool	is_double(std::string str)
 		std::cout << "int: impossible\n";
 	else
 		std::cout << "int: " << nbrI << "\n";
-	//ss.clear();
-	//ss.str(str);
-	//ss >> nbrF;
 	nbrF = static_cast<float>(nbrD);
 	if (nbrD > FLT_MAX || nbrD < FLT_MIN)
 	{
@@ -155,6 +152,23 @@ void	ScalarConverter::convert(std::string str)
 		std::cout << "Float Done\n";
 	else if (is_double(str))
 		std::cout << "Double Done\n";
+	else if (str == "inff" || str == "-inff" || str == "+inff" || str == "nanf"
+		|| str == "inf" || str == "-inf" || str == "+inf" || str == "nan")
+	{
+		int	lastIndex = str.length() - 1;
+		std::cout << "char: impossible\n";
+		std::cout << "int: impossible\n";
+		if ((str[lastIndex] == 'f' && str[lastIndex-1] == 'f') || str == "nanf")
+		{
+			std::cout << "float: " << str << "\n";
+			std::cout << "double: " << str.substr(0, lastIndex) << "\n";
+		}
+		else
+		{
+			std::cout << "float: " << str << "f\n";
+			std::cout << "double: " << str << "\n";
+		}
+	}
 	else
 		std::cout << "Fail\n";
 }
