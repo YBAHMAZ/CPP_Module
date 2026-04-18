@@ -34,21 +34,21 @@ void identify(Base& p)
 		(void)dynamic_cast<A&>(p);
 		std::cout << "Deriverd A\n";
 	}
-	catch(const std::exception& e)
+	catch(std::exception& e)
 	{
 		try 
 		{
 			(void)dynamic_cast<B&>(p);
 			std::cout << "Deriverd B\n";
 		}
-		catch(const std::exception& e)
+		catch(std::exception& e)
 		{
 			try 
 			{
 				(void)dynamic_cast<C&>(p);
 				std::cout << "Deriverd C\n";
 			}
-			catch(const std::exception& e) {}
+			catch(std::exception& e) {}
 		}
 	}
 }

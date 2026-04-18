@@ -7,6 +7,7 @@ int main()
 {
 	Base* b;
 	b = generate();
+	identify(b);
 	identify(*b);
 	delete b;
 }
