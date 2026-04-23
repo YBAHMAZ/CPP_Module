@@ -1,4 +1,5 @@
 #include "ScalarConverter.hpp"
+#include <cmath>
 
 ScalarConverter::ScalarConverter() {}
 
@@ -8,46 +9,46 @@ ScalarConverter& ScalarConverter::operator=(const ScalarConverter& obj) { (void)
 
 ScalarConverter::~ScalarConverter() {}
 
-bool	is_double(std::string str)
-{
-	std::stringstream	ss(str);
-	double				nbrD;
-	float				nbrF;
-	int					nbrI;
+// bool	is_double(std::string str)
+// {
+// 	std::stringstream	ss(str);
+// 	double				nbrD;
+// 	float				nbrF;
+// 	int					nbrI;
 
-	ss >> nbrD;
-	if (ss.fail() || !ss.eof() || (str.find("e") == -1UL && str.find(".") == -1UL))
-		return (false);
-	nbrI = static_cast<int>(nbrD);
-	if (-128 > nbrI || nbrI > 127)
-		std::cout << "char: impossible\n";
-	else if (isprint(nbrI))
-		std::cout << "char: " << static_cast<char>(nbrI) << "\n";
-	else
-		std::cout << "char: Non printable\n";
+// 	ss >> nbrD;
+// 	if (ss.fail() || !ss.eof() || (str.find("e") == -1UL && str.find(".") == -1UL))
+// 		return (false);
+// 	nbrI = static_cast<int>(nbrD);
+// 	if (-128 > nbrI || nbrI > 127)
+// 		std::cout << "char: impossible\n";
+// 	else if (isprint(nbrI))
+// 		std::cout << "char: " << static_cast<char>(nbrI) << "\n";
+// 	else
+// 		std::cout << "char: Non printable\n";
 
-	if (nbrD > INT_MAX || nbrD < INT_MIN)
-		std::cout << "int: impossible\n";
-	else
-		std::cout << "int: " << nbrI << "\n";
-	nbrF = static_cast<float>(nbrD);
-	if (nbrD > FLT_MAX || nbrD < FLT_MIN)
-	{
-		std::cout << "float: impossible\n";
-		std::cout << "double: " << nbrD << "\n";
-	}
-	else if (nbrF - nbrI == 0)
-	{
-		std::cout << "float: " << nbrF << ".0f\n";
-		std::cout << "double: " << nbrD << ".0\n";
-	}
-	else
-	{
-		std::cout << "float: " << nbrF << "f\n";
-		std::cout << "double: " << nbrD << "\n";
-	}
-	return true;
-}
+// 	if (nbrD > INT_MAX || nbrD < INT_MIN)
+// 		std::cout << "int: impossible\n";
+// 	else
+// 		std::cout << "int: " << nbrI << "\n";
+// 	nbrF = static_cast<float>(nbrD);
+// 	if (nbrD > FLT_MAX || nbrD < -FLT_MAX)
+// 	{
+// 		std::cout << "float: impossible\n";
+// 		std::cout << "double: " << nbrD << "\n";
+// 	}
+// 	else if (nbrF - nbrI == 0)
+// 	{
+// 		std::cout << "float: " << nbrF << ".0f\n";
+// 		std::cout << "double: " << nbrD << ".0\n";
+// 	}
+// 	else
+// 	{
+// 		std::cout << "float: " << nbrF << "f\n";
+// 		std::cout << "double: " << nbrD << "\n";
+// 	}
+// 	return true;
+// }
 
 bool	is_float(std::string str)
 {
@@ -78,7 +79,12 @@ bool	is_float(std::string str)
 		std::cout << "int: " << nbrI << "\n";
 
 
-	if (nbrF - nbrI == 0)
+	// std::cout << "==> nbrFloat: " << nbrF << "\n";
+	// std::cout << "==> nbrInt: " << nbrI << "\n";
+	std::stringstream sub;
+	sub << nbrF;
+	// std::cout << "substream: " << sub.str() << "\n";
+	if (sub.str().find(".") == -1UL)
 	{
 		std::cout << "float: " << nbrF << ".0f\n";
 		std::cout << "double: " << static_cast<double>(nbrF) << ".0\n";
@@ -150,8 +156,8 @@ void	ScalarConverter::convert(std::string str)
 		std::cout << "Int Done\n";
 	else if (is_float(str))
 		std::cout << "Float Done\n";
-	else if (is_double(str))
-		std::cout << "Double Done\n";
+	// else if (is_double(str))
+	// 	std::cout << "Double Done\n";
 	else if (str == "inff" || str == "-inff" || str == "+inff" || str == "nanf"
 		|| str == "inf" || str == "-inf" || str == "+inf" || str == "nan")
 	{
