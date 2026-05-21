@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <cstdlib>
+#include <sys/time.h>
 
 class Base
 {

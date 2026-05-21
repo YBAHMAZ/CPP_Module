@@ -10,9 +10,12 @@ static Base *getC() { return (new C()); }
 
 Base*	generate(void)
 {
+	struct timeval t;
+
+	gettimeofday(&t, NULL);
 	int nbr;
 	Base* (*ptr[])() = {&getA, &getB, &getC};
-	srand(time(0));
+	srand(t.tv_usec);
 	nbr = rand() % 3;
 	return (ptr[nbr]());
 }

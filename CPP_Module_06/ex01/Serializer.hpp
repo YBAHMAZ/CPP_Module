@@ -3,12 +3,7 @@
 
 #include <iostream>
 #include <stdint.h>
-
-struct Data
-{
-	int	age;
-	int	id;
-};
+#include "Data.hpp"
 
 class Serializer
 {

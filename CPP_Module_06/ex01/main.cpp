@@ -14,7 +14,6 @@ int main()
 		std::cout << "True\n";
 	else
 		std::cout << "False\n";
-	std::cout << "age: " << ptr->age << "\n";
-	std::cout << "id: " << ptr->id << "\n";
+	ptr->print();
 	return (0);
 }

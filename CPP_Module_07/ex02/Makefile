@@ -1,0 +1,23 @@
+NAME = array
+
+FLAG = -Wall -Wextra -Werror -std=c++98
+
+SRC = main.cpp
+
+OBJ = $(SRC:.cpp=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJ) 
+	c++ $(FLAG) $^ -o $@
+
+%.o: %.cpp Array.hpp
+	c++ $(FLAG) -c $< -o $@
+
+clean:
+	rm -f $(OBJ)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all

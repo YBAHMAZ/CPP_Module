@@ -2,16 +2,19 @@ NAME = serialize
 
 FLAG = -Wextra -Wall -Werror -std=c++98
 
-SRC = main.cpp Serializer.cpp
+SRC = main.cpp Serializer.cpp Data.cpp
 
 OBJ = $(SRC:.cpp=.o)
+
+HDR = Serializer.hpp Data.hpp
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
 	c++ $(FLAG) $^ -o $@
 
-%.o: %.cpp Serializer.hpp
+
+%.o: %.cpp $(HDR)
 	c++ $(FLAG) -c $< -o $@
 
 clean:
