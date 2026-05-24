@@ -128,8 +128,19 @@ bool	is_int(std::string str)
 	else
 		std::cout << "char: Non printable\n";
 	std::cout << "int: " << nbr << "\n";
-	std::cout << "float: " << static_cast<float>(nbr) << ".0f\n";
-	std::cout << "double: " << static_cast<double>(nbr) << ".0\n";
+	std::stringstream	ss2;
+	float	f = static_cast<float>(nbr);
+	ss2 << f;
+	if (ss2.str().find('e') == -1UL)
+	{
+		std::cout << "float: " << f << ".0f\n";
+		std::cout << "double: " << static_cast<double>(f) << ".0\n";
+	}
+	else
+	{
+		std::cout << "float: " << f << "f\n";
+		std::cout << "double: " << static_cast<double>(f) << "\n";
+	}
 	return true;
 }
 

@@ -4,18 +4,15 @@
 
 Base::~Base() {}
 
-static Base *getA() { return (new A()); }
-static Base *getB() { return (new B()); }
-static Base *getC() { return (new C()); }
+Base *getA() { return (new A()); }
+Base *getB() { return (new B()); }
+Base *getC() { return (new C()); }
 
 Base*	generate(void)
 {
-	struct timeval t;
-
-	gettimeofday(&t, NULL);
 	int nbr;
 	Base* (*ptr[])() = {&getA, &getB, &getC};
-	srand(t.tv_usec);
+	srand(time(NULL));
 	nbr = rand() % 3;
 	return (ptr[nbr]());
 }
