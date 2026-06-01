@@ -1,4 +1,4 @@
-NAME = array
+NAME = arr
 
 FLAG = -Wall -Wextra -Werror -std=c++98
 

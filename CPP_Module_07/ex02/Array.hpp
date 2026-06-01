@@ -17,7 +17,7 @@ class Array
 		Array& operator=(const Array<T>& obj);
 		~Array();
 		T&	operator[](unsigned int n);
-		unsigned int		size() const;
+		unsigned int	size() const;
 };
 
 template<typename T>
@@ -33,19 +33,32 @@ Array<T>::Array(unsigned int n)
 template<typename T>
 Array<T>::Array(const Array<T>& obj)
 {
-	this->arr = new T(*obj.arr);
+	this->arr = new T[obj.s];
 	this->s = obj.s;
+
+	unsigned int i = 0;
+	while (i < obj.s)
+	{
+		arr[i] = obj.arr[i];
+		i++;
+	}
 }
 
 template<typename T>
 Array<T>&	Array<T>::operator=(const Array<T>& obj)
 {
-	if (*this != obj)
+	if (this != &obj)
 	{
+		this->s = obj.s;
 		delete[] this->arr;
-		this->arr = new T(*obj.arr);
+		this->arr = new T[obj.s];
+		unsigned int i = 0;
+		while (i < obj.s)
+		{
+			arr[i] = obj.arr[i];
+			i++;
+		}
 	}
-	this->s = obj.s;
 	return *this;
 }
 
