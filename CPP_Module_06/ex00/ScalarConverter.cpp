@@ -46,7 +46,7 @@ bool	is_double(std::string str)
 	else if (isprint(nbrI))
 		std::cout << "char: " << static_cast<char>(nbrI) << "\n";
 	else
-		std::cout << "char: Non printable\n";
+		std::cout << "char: Non displayable\n";
 	if (nbrD > INT_MAX || nbrD < INT_MIN)
 		std::cout << "int: impossible\n";
 	else
@@ -85,15 +85,14 @@ bool	is_float(std::string str)
 	ss >> end;
 	if (end != "f" || (str.find("e") == -1UL && str.find(".") == -1UL))
 		return is_double(str);
-	double	d = atof(str.c_str());
-	nbrI = static_cast<int>(d);
+	nbrI = static_cast<int>(nbrF);
 	if (-128 > nbrI || nbrI > 127)
 		std::cout << "char: impossible\n";
 	else if (isprint(nbrI))
 		std::cout << "char: " << static_cast<char>(nbrI) << "\n";
 	else
-		std::cout << "char: Non printable\n";
-	if (d > INT_MAX || d < INT_MIN)
+		std::cout << "char: Non displayable\n";
+	if (nbrF >= 2147483648.0f || nbrF < -2147483648.0f)
 		std::cout << "int: impossible\n";
 	else
 		std::cout << "int: " << nbrI << "\n";
@@ -126,7 +125,7 @@ bool	is_int(std::string str)
 	else if (isprint(nbr))
 		std::cout << "char: " << static_cast<char>(nbr) << "\n";
 	else
-		std::cout << "char: Non printable\n";
+		std::cout << "char: Non displayable\n";
 	std::cout << "int: " << nbr << "\n";
 	std::stringstream	ss2;
 	float	f = static_cast<float>(nbr);
@@ -151,7 +150,7 @@ bool	is_char(std::string str)
 	if (isprint(str[0]))
 		std::cout << "char: " << str[0] << "\n";
 	else
-		std::cout << "char: Non printable\n";
+		std::cout << "char: Non displayable\n";
 	std::cout << "int: " << static_cast<int>(str[0]) << "\n";
 	std::cout << "float: " << static_cast<float>(str[0]) << ".0f\n";
 	std::cout << "double: " << static_cast<double>(str[0]) << ".0\n";
