@@ -21,7 +21,7 @@ class Array
 };
 
 template<typename T>
-Array<T>::Array() { this->arr = NULL; s = 0; }
+Array<T>::Array(): arr(NULL), s(0) { }
 
 template<typename T>
 Array<T>::Array(unsigned int n)
@@ -63,10 +63,7 @@ Array<T>&	Array<T>::operator=(const Array<T>& obj)
 }
 
 template<typename T>
-Array<T>::~Array()
-{
-	delete[] arr;
-}
+Array<T>::~Array() { delete[] arr; }
 
 template<typename T>
 T&	Array<T>::operator[](unsigned int n)
