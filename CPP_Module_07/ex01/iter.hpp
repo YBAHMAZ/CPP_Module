@@ -4,7 +4,7 @@
 #include <iostream>
 
 template <typename T>
-void func(T& e) { std::cout << e << " "; }
+void func(T e) { std::cout << e << " "; }
 
 
 template <typename T, typename C>
