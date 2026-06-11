@@ -17,7 +17,7 @@ class Array
 		Array& operator=(const Array<T>& obj);
 		~Array();
 		T&	operator[](unsigned int n);
-		const T	operator[](unsigned int n)	const;
+		const T&	operator[](unsigned int n) const;
 		unsigned int	size() const;
 };
 
@@ -75,7 +75,7 @@ T&	Array<T>::operator[](unsigned int n)
 }
 
 template<typename T>
-const T	Array<T>::operator[](unsigned int n) const
+const T&	Array<T>::operator[](unsigned int n) const
 {
 	if (n >= s)
 		throw std::out_of_range("Out of range");
