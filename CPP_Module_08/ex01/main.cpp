@@ -2,14 +2,44 @@
 
 int main()
 {
-	Span sp = Span(6);
+	Span sp = Span(40);
+	std::vector<int> vec;
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
+	vec.push_back(2);
 	try {
 		sp.addNumber(6);
 		sp.addNumber(3);
-		sp.addNumber(1);
+		sp.addNumber(17);
 		sp.addNumber(9);
 		sp.addNumber(11);
-		sp.addNumber(10);
+		sp.addNumber(vec.begin(), vec.end());
 		std::cout << sp.shortestSpan() << "\n";
 		std::cout << sp.longestSpan() << "\n";
 	}

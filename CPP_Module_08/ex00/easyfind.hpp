@@ -8,10 +8,10 @@
 #include <algorithm>
 
 template<typename T>
-void	easyfind(T container, int n)
+void	easyfind(T cont, int n)
 {
-    typename T::const_iterator it = std::find(container.begin(), container.end(), n);
-    if (it == container.end())
+    typename T::iterator it = std::find(cont.begin(), cont.end(), n);
+    if (it == cont.end())
         throw std::runtime_error("Not Found");
     std::cout << *it << "\n";
 }

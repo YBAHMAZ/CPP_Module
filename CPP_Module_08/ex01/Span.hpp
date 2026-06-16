@@ -3,22 +3,23 @@
 
 #include <iostream>
 #include <vector>
+#include <cmath>
 
 class Span
 {
 	private:
-		unsigned int				N;
-		std::vector<unsigned int>	arr;
+		unsigned int		N;
+		std::vector<int>	arr;
 	public:
 		Span();
 		Span(unsigned int n);
 		~Span();
 		Span(const Span&);
-		Span&			operator=(const Span&);
-		void			addNumber(unsigned int n);
-		unsigned int	shortestSpan() const;
-		unsigned int	longestSpan() const;
-		void			advancedAddNumber();
+		Span&	operator=(const Span&);
+		void	addNumber(int n);
+		int		shortestSpan() const;
+		int		longestSpan() const;
+		void	addNumber(std::vector<int>::iterator b, std::vector<int>::iterator e);
 };
 
 #endif
