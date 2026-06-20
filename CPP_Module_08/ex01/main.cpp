@@ -2,30 +2,8 @@
 
 int main()
 {
-	Span sp = Span(40);
+	Span sp = Span(20);
 	std::vector<int> vec;
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
-	vec.push_back(2);
 	vec.push_back(2);
 	vec.push_back(2);
 	vec.push_back(2);

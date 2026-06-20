@@ -26,12 +26,14 @@ int	Span::shortestSpan() const
 {
 	if (arr.size() <= 1)
 		throw std::runtime_error("Must be greater than one number");
-	int r = abs(arr[0] - arr[1]);
+	std::vector<int> copy(arr);
+	std::sort(copy.begin(), copy.end());
+	int r = copy[1] - copy[0];
 	size_t i = 1;
-	while (i <= arr.size() - 1)
+	while (i < copy.size() - 1)
 	{
-		if (r > abs(arr[i] - arr[i+1]))
-			r = abs(arr[i] - arr[i+1]);
+		if (r > copy[i + 1] - copy[i])
+			r = copy[i + 1] - copy[i];
 		i++;
 	}
 	return r;
@@ -41,15 +43,9 @@ int	Span::longestSpan() const
 {
 	if (arr.size() <= 1)
 		throw std::runtime_error("Must be greater than one number");
-	int r = abs(arr[0] - arr[1]);
-	size_t i = 1;
-	while (i <= arr.size() - 1)
-	{
-		if (r < abs(arr[i] - arr[i+1]))
-			r = abs(arr[i] - arr[i+1]);
-		i++;
-	}
-	return r;
+	std::vector<int> copy(arr);
+	std::sort(copy.begin(), copy.end());
+	return (copy.back() - copy.front());
 }
 
 void	Span::addNumber(std::vector<int>::iterator b, std::vector<int>::iterator e)
