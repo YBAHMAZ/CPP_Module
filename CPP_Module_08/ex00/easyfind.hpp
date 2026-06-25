@@ -8,7 +8,7 @@
 #include <algorithm>
 
 template<typename T>
-void	easyfind(T cont, int n)
+void	easyfind(T& cont, int n)
 {
     typename T::iterator it = std::find(cont.begin(), cont.end(), n);
     if (it == cont.end())
