@@ -14,11 +14,11 @@ class Span
 		Span();
 		Span(unsigned int n);
 		~Span();
-		Span(const Span&);
-		Span&	operator=(const Span&);
+		Span(const Span& obj);
+		Span&	operator=(const Span& obj);
 		void	addNumber(int n);
-		int		shortestSpan() const;
-		int		longestSpan() const;
+		unsigned int	shortestSpan() const;
+		unsigned int	longestSpan() const;
 		void	addNumber(std::vector<int>::iterator b, std::vector<int>::iterator e);
 };
 

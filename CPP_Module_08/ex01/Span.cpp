@@ -22,30 +22,30 @@ void Span::addNumber(int n)
 	arr.push_back(n);
 }
 
-int	Span::shortestSpan() const
+unsigned int	Span::shortestSpan() const
 {
 	if (arr.size() <= 1)
 		throw std::runtime_error("Must be greater than one number");
 	std::vector<int> copy(arr);
 	std::sort(copy.begin(), copy.end());
-	int r = copy[1] - copy[0];
+	unsigned int r = copy[1] - copy[0];
 	size_t i = 1;
 	while (i < copy.size() - 1)
 	{
-		if (r > copy[i + 1] - copy[i])
+		if (r > (unsigned int)(copy[i + 1] - copy[i]))
 			r = copy[i + 1] - copy[i];
 		i++;
 	}
 	return r;
 }
 
-int	Span::longestSpan() const
+unsigned int	Span::longestSpan() const
 {
 	if (arr.size() <= 1)
 		throw std::runtime_error("Must be greater than one number");
 	std::vector<int> copy(arr);
 	std::sort(copy.begin(), copy.end());
-	return (copy.back() - copy.front());
+	return (unsigned int)(copy.back() - copy.front());
 }
 
 void	Span::addNumber(std::vector<int>::iterator b, std::vector<int>::iterator e)

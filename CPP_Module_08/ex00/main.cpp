@@ -15,10 +15,9 @@ int main()
 	deq.push_back(20);
 	deq.push_back(2100);
 	try {
-
 		easyfind(vec, 5);
 		easyfind(lst, 0);
-		easyfind(deq, 2100);
+		easyfind(deq, 9);
 	}
 	catch (std::exception& e)
 	{
