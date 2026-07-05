@@ -1,8 +1,8 @@
-NAME = btc
+NAME = PmergeMe
 
 FLAG = -Wextra -Wall -Werror -std=c++98
 
-SRC = main.cpp BitcoinExchange.cpp
+SRC = main.cpp PmergeMe.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
@@ -11,7 +11,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	c++ $(FLAG) $^ -o $@
 
-%.o: %.cpp BitcoinExchange.hpp
+%.o: %.cpp PmergeMe.hpp
 	c++ $(FLAG) -c $< -o $@
 
 clean:

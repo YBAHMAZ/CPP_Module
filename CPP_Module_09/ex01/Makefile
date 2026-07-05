@@ -1,8 +1,8 @@
-NAME = btc
+NAME = RPN
 
 FLAG = -Wextra -Wall -Werror -std=c++98
 
-SRC = main.cpp BitcoinExchange.cpp
+SRC = main.cpp RPN.cpp
 
 OBJ = $(SRC:.cpp=.o)
 
@@ -11,7 +11,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	c++ $(FLAG) $^ -o $@
 
-%.o: %.cpp BitcoinExchange.hpp
+%.o: %.cpp RPN.hpp
 	c++ $(FLAG) -c $< -o $@
 
 clean:
