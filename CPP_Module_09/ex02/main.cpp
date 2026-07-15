@@ -6,9 +6,16 @@ int main(int ac, char **av)
 	try
 	{
 		merge.isValidArgs(ac, av);
-		merge.swapPairs();
-		merge.swapPairs();
-		merge.swapPairs();
+		while ((size_t)merge.getPairs() / 2 <= merge.getSizeOfData() / 2)
+			merge.swapPairs();
+		std::cout << "=============================================\n";
+		// while (merge.getPairs() >= 2)
+		// {
+			merge.insertPend();
+			merge.insertMain();
+			merge.insertPend();
+			merge.insertMain();
+		// }
 	}
 	catch(std::exception& e)
 	{

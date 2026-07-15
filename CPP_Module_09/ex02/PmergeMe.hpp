@@ -12,13 +12,18 @@ class PmergeMe
 		std::vector<int>	main;
 		std::vector<int>	pend;
 		int					pairs;
+		int					maxPairsSize;
 	public:
 		PmergeMe();
 		~PmergeMe();
 		PmergeMe(const PmergeMe& obj);
 		PmergeMe&	operator=(const PmergeMe& obj);
+		int			getPairs() const;
+		size_t		getSizeOfData() const;
 		void		isValidArgs(int ac, char **av);
 		void		swapPairs();
+		void		insertPend();
+		void		insertMain();
 };
 
 #endif
