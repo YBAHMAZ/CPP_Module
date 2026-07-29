@@ -136,6 +136,15 @@ void	PmergeMe::insertMain()
 				k++;
 				cpy_i++;
 			}
+			if (k != (size_t)pairs / 2)
+			{
+				while (k)
+				{
+					main.pop_back();
+					k--;
+				}
+				break;
+			}
 		}
 		j++;
 		i += pairs / 2;
