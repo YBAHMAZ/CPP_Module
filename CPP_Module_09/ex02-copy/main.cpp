@@ -5,10 +5,8 @@ int main(int ac, char **av)
 	PmergeMe	merge;
 	try
 	{
-		merge.isValidArgs(ac, av);
-		merge.swapPairs();
-		merge.swapPairs();
-		merge.swapPairs();
+		merge.mergeInsertionSort(merge.isValidArgs(ac, av));
+		merge.insertRest();
 	}
 	catch(std::exception& e)
 	{
