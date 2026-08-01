@@ -138,12 +138,17 @@ void	PmergeMe::insertMain()
 			}
 			if (k != (size_t)pairs / 2)
 			{
+				// std::cout << "+++++++++++++++++++++++++++++++++++++++++++++++++\n";
+				// std::cout << "rest: ";
 				while (k)
 				{
+					// std::cout << main.back() << " ";
+					rest.push_front(main.back());
 					main.pop_back();
 					k--;
 				}
-				break;
+				// std::cout << "\n";
+				break; //!
 			}
 		}
 		j++;
@@ -157,6 +162,87 @@ void	PmergeMe::insertMain()
 		j++;
 	}
 	std::cout << "\n";
+}
+
+int	recursionJ(int n)
+{
+	if (n <= 1)
+		return n;
+	return (recursionJ(n-1) + 2 * recursionJ(n-2));
+}
+
+size_t	lower_bound(std::vector<int> main, int nbr, int pairs, int range)
+{
+	size_t i = 0;
+	int j = 0;
+	while (i < main.size() && j < range)
+	{
+		int pos = (pairs / 2 - 1) + i;
+		if (nbr < main[pos])
+			return i;
+		j++;
+		i += pairs / 2;
+	}
+	return i;
+}
+
+void	PmergeMe::applayJacobsthal()
+{
+	int j_number = 3;
+	int k = 2;
+	if (pend.empty())
+	{
+		main.clear();
+		rest.clear();
+		return ;
+	}
+	while (!pend.empty())
+	{
+		std::deque<int>	indexs;
+		int range = pow(2, k + 1) - 1;
+		int	n_insertion = recursionJ(j_number) - recursionJ(j_number - 1);
+		std::cout << "==range: " << range << "\n";
+		std::cout << "==n_insertion: " << n_insertion << "\n";
+		if ((size_t)n_insertion > pend.size())
+		{
+
+			break;
+		}
+		int i = 0;
+		int j = 0;
+		while ((size_t)i < pend.size() && j < n_insertion)
+		{
+			indexs.push_front((pairs / 2 - 1) + i);
+			i += pairs / 2;
+			j++;
+		}
+		i = 0;
+		while (i < n_insertion)
+		{
+			std::cout << "index: " << pend[indexs[i]] << "\n";
+			int pos = lower_bound(main, pend[indexs[i]], pairs, range);
+			std::vector<int>::iterator start = pend.begin() + ((indexs[i] - pairs / 2) + 1);
+			std::vector<int>::iterator end = pend.begin() + indexs[i] + 1;
+			main.insert(main.begin() + pos, start, end);
+			pend.erase(start, start + pairs / 2);
+			i++;
+		}
+		// break;
+		j_number++;
+		k++;
+	}
+	main.insert(main.end(), rest.begin(), rest.end());
+	size_t j = 0;
+	std::cout << "update main: ";
+	while ((size_t)j < main.size())
+	{
+		std::cout << main[j] << " ";
+		j++;
+	}
+	std::cout << "\n";
+	//!	update data
+	data = main;
 	pend.clear();
 	main.clear();
+	rest.clear();
 }

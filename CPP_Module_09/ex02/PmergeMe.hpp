@@ -4,6 +4,8 @@
 #include <iostream>
 #include <sstream>
 #include <vector>
+#include <deque>
+#include <cmath>
 
 class PmergeMe
 {
@@ -11,6 +13,7 @@ class PmergeMe
 		std::vector<int>	data;
 		std::vector<int>	main;
 		std::vector<int>	pend;
+		std::deque<int>		rest;
 		int					pairs;
 		int					maxPairsSize;
 	public:
@@ -24,6 +27,7 @@ class PmergeMe
 		void		swapPairs();
 		void		insertPend();
 		void		insertMain();
+		void		applayJacobsthal();
 };
 
 #endif

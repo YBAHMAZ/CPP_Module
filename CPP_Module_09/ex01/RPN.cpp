@@ -11,8 +11,6 @@ RPN& RPN::operator=(const RPN& obj) { s = obj.s; return *this; }
 void	RPN::checkWord(std::string word, std::string op)
 {
 	int n = atoi(word.c_str());
-	if (n > 9)
-		throw std::runtime_error("Error"); // : must be between 0 and 9
 	if (word.length() > 1)
 		throw std::runtime_error("Error"); // : must contain exactly one character
 	size_t index = op.find(word[0]);

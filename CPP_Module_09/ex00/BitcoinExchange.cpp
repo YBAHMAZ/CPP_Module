@@ -34,7 +34,7 @@ void	BitcoinExchange::readDataBase()
 	}
 }
 
-static int strIsDigit(std::string str)
+int strIsDigit(std::string str)
 {
 	size_t i = 0;
 	while (i < str.length())
@@ -46,7 +46,7 @@ static int strIsDigit(std::string str)
 	return 1;
 }
 
-static bool isCorrectDay(int y, int m, int d)
+bool isCorrectDay(int y, int m, int d)
 {
 	if (!d)
 		return false;
@@ -62,7 +62,7 @@ static bool isCorrectDay(int y, int m, int d)
 	return true;
 }
 
-static void checkDate(std::string date)
+void checkDate(std::string date)
 {
 	if (std::count(date.begin(), date.end(), '-') != 2)
 		throw std::runtime_error("invalid Date [y-m-d]");
@@ -79,7 +79,7 @@ static void checkDate(std::string date)
 		throw std::runtime_error("invalid Date [y-m-d]");
 }
 
-static void checkValue(std::string str, float& v)
+void checkValue(std::string str, float& v)
 {
 	float value;
 	std::stringstream ss(str);
@@ -109,7 +109,7 @@ void BitcoinExchange::parseLine(std::string line)
 
 void BitcoinExchange::displayResult()
 {
-	iterator it = DB.lower_bound(date);
+	std::map<std::string, float>::iterator it = DB.lower_bound(date);
 	if (date != it->first)
 		--it;
 	std::cout << date << " => " << value << " = " << it->second * value << "\n";

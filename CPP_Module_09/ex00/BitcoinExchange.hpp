@@ -14,7 +14,6 @@ class BitcoinExchange
 		std::string	date;
 		float		value;
 	public:
-		typedef std::map<std::string, float>::iterator iterator;
 		BitcoinExchange();
 		~BitcoinExchange();
 		BitcoinExchange(const BitcoinExchange& obj);

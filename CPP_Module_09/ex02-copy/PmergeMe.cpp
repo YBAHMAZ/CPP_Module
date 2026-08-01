@@ -26,6 +26,8 @@ std::vector<int>	PmergeMe::isValidArgs(int ac, char **av)
 		ss >> nbr;
 		if (!ss.eof() || ss.fail())
 			throw std::runtime_error("not a number");
+		if (nbr < 0)
+			throw std::runtime_error("must be positive");
 		data.push_back(nbr);
 		i++;
 	}
