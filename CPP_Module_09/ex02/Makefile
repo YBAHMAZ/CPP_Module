@@ -1,6 +1,6 @@
 NAME = PmergeMe
 
-FLAG = -Wextra -Wall -Werror -std=c++98
+FLAG = -Wextra -Wall -Werror -std=c++98 -g3
 
 SRC = main.cpp PmergeMe.cpp
 
