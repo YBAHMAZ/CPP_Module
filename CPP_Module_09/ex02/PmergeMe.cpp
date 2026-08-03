@@ -1,6 +1,6 @@
 #include "PmergeMe.hpp"
 
-PmergeMe::PmergeMe(): pairs(2), maxPairsSize(0) { }
+PmergeMe::PmergeMe(): pairs(2) { }
 
 PmergeMe::~PmergeMe() { }
 
@@ -12,13 +12,14 @@ PmergeMe&	PmergeMe::operator=(const PmergeMe& obj)
 	main = obj.main;
 	pend = obj.pend;
 	pairs = obj.pairs;
-	maxPairsSize = obj.maxPairsSize;
 	return *this;
 }
 
 int		PmergeMe::getPairs() const { return pairs; }
 
 size_t	PmergeMe::getSizeOfData() const { return data.size(); }
+
+std::vector<int>	PmergeMe::getData() const { return data; }
 
 void	PmergeMe::isValidArgs(int ac, char **av)
 {
@@ -32,32 +33,33 @@ void	PmergeMe::isValidArgs(int ac, char **av)
 		ss >> nbr;
 		if (!ss.eof() || ss.fail())
 			throw std::runtime_error("not a number");
+		if (nbr < 0)
+			throw std::runtime_error("must be positive");
 		data.push_back(nbr);
 		i++;
 	}
-	std::cout << "size half: " << data.size() / 2 << "\n";
+	// std::cout << "size half: " << data.size() / 2 << "\n";
 }
 
 void	PmergeMe::swapPairs()
 {
 	size_t	i = 0;
-	std::cout << "=======> pairs: " << pairs << "\n";
+	// std::cout << "=======> pairs: " << pairs << "\n";
 	//*	=============== print data =============== *//
-	std::cout << "data: ";
-	while (i < data.size())
-	{
-		std::cout << data[i] << " ";
-		i++;
-	}
-	std::cout << "\n";
+	// std::cout << "data: ";
+	// while (i < data.size())
+	// {
+	// 	std::cout << data[i] << " ";
+	// 	i++;
+	// }
+	// std::cout << "\n";
 	//* ========================================== *//
-	i = 0;
 	while (i < data.size())
 	{
 		size_t pos1 = (pairs / 2 - 1) + i;
 		size_t pos2 = (pairs - 1) + i;
-		std::cout << "pos1: " << data[pos1] << " ";
-		std::cout << "pos2: " << data[pos2] << "\n";
+		// std::cout << "pos1: " << pos1 << " ";
+		// std::cout << "pos2: " << pos2 << "\n";
 		if (pairs == 2 && i+1 < data.size() && data[i] > data[i+1])
 		{
 			int tmp = data[i];
@@ -66,40 +68,41 @@ void	PmergeMe::swapPairs()
 		}
 		else if (pos2 < data.size() && data[pos1] > data[pos2])
 		{
-			std::cout << "==>D5el\n";
+			// std::cout << "==>D5el\n";
 			std::vector<int>::iterator first = data.begin() + pos1 + 1;
 			std::vector<int>::iterator last = first + (pairs / 2);
 			std::vector<int>::iterator start = data.begin() + pos1 - pairs / 2 + 1;
-			std::cout << "first: " << *first << "\n";
-			std::cout << "last: " << *(last-1) << "\n";
-			std::cout << "start: " << *start << "\n";
-			data.insert(start, first, last);
-			{
-				size_t j = 0;
-				std::cout << "update data: ";
-				while (j < data.size())
-				{
-					std::cout << data[j] << " ";
-					j++;
-				}
-				std::cout << "\n";
-			}
-			first = data.begin() + pos2 + 1;
-			last = first + (pairs / 2);
-			data.erase(first, last);
+			// std::cout << "first: " << *first << "\n";
+			// std::cout << "last: " << *(last-1) << "\n";
+			// std::cout << "start: " << *start << "\n";
+			std::swap_ranges(first, last, start);
+			// data.insert(start, first, last);
+			// first = data.begin() + pos2 + 1;
+			// last = first + (pairs / 2);
+			// data.erase(first, last);
+			// {
+			// 	size_t j = 0;
+			// 	std::cout << "update data: ";
+			// 	while (j < data.size())
+			// 	{
+			// 		std::cout << data[j] << " ";
+			// 		j++;
+			// 	}
+			// 	std::cout << "\n";
+			// }
 		}
 		i += pairs;
 	}
 	pairs += pairs;
-	i = 0;
+	// i = 0;
 	//*	=============== sort pairs =============== *//
-	std::cout << "sort: ";
-	while (i < data.size())
-	{
-		std::cout << data[i] << " ";
-		i++;
-	}
-	std::cout << "\n";
+	// std::cout << "sort: ";
+	// while (i < data.size())
+	// {
+	// 	std::cout << data[i] << " ";
+	// 	i++;
+	// }
+	// std::cout << "\n";
 	//* ========================================== *//
 }
 
@@ -108,14 +111,12 @@ void	PmergeMe::insertPend()
 	pairs /= 2;
 	if (pairs < 2)
 		throw "Finish Sorting";
-	if (!maxPairsSize)
-		maxPairsSize = pairs;
-	std::cout << "pairs: " << pairs << "\n";
+	// std::cout << "pairs: " << pairs << "\n";
 	size_t i = 0;
 	size_t j = 0;
 	while (i < data.size())
 	{
-		if (pairs != maxPairsSize && j && j % 2 == 0)
+		if (j && j % 2 == 0)
 		{
 			size_t k = 0;
 			size_t cpy_i = i;
@@ -131,8 +132,9 @@ void	PmergeMe::insertPend()
 				// std::cout << "rest: ";
 				while (k)
 				{
-					// std::cout << main.back() << " ";
-					rest.push_front(pend.back());
+					// std::cout << pend.back() << " ";
+					// rest.push_front(pend.back());
+					rest.insert(rest.begin(), pend.back());
 					pend.pop_back();
 					k--;
 				}
@@ -143,14 +145,14 @@ void	PmergeMe::insertPend()
 		i += pairs / 2;
 		j++;
 	}
-	j = 0;
-	std::cout << "pend: ";
-	while (j < pend.size())
-	{
-		std::cout << pend[j] << " ";
-		j++;
-	}
-	std::cout << "\n";
+	// j = 0;
+	// std::cout << "pend: ";
+	// while (j < pend.size())
+	// {
+	// 	std::cout << pend[j] << " ";
+	// 	j++;
+	// }
+	// std::cout << "\n";
 }
 
 void	PmergeMe::insertMain()
@@ -177,7 +179,8 @@ void	PmergeMe::insertMain()
 				while (k)
 				{
 					// std::cout << main.back() << " ";
-					rest.push_front(main.back());
+					// rest.push_front(main.back());
+					rest.insert(rest.begin(), main.back());
 					main.pop_back();
 					k--;
 				}
@@ -188,14 +191,14 @@ void	PmergeMe::insertMain()
 		j++;
 		i += pairs / 2;
 	}
-	j = 0;
-	std::cout << "main: ";
-	while (j < main.size())
-	{
-		std::cout << main[j] << " ";
-		j++;
-	}
-	std::cout << "\n";
+	// j = 0;
+	// std::cout << "main: ";
+	// while (j < main.size())
+	// {
+	// 	std::cout << main[j] << " ";
+	// 	j++;
+	// }
+	// std::cout << "\n";
 }
 
 int	recursionJ(int n)
@@ -224,38 +227,45 @@ void	PmergeMe::applayJacobsthal()
 {
 	int j_number = 3;
 	int k = 2;
-	if (pend.empty())
-	{
-		main.clear();
-		rest.clear();
-		return ;
-	}
+	// if (pend.empty())
+	// {
+	// 	main.clear();
+	// 	rest.clear();
+	// 	return ;
+	// }
 	while (!pend.empty())
 	{
-		std::deque<int>	indexs;
+		std::vector<int>	indexs;
 		int range = pow(2, k + 1) - 1;
 		int	n_insertion = recursionJ(j_number) - recursionJ(j_number - 1);
-		std::cout << "==range: " << range << "\n";
-		std::cout << "==n_insertion: " << n_insertion << "\n";
-		if ((size_t)n_insertion > pend.size())
+		// std::cout << "==range: " << range << "\n";
+		// std::cout << "==n_insertion: " << n_insertion << "\n";
+		if ((size_t)n_insertion > pend.size() / (pairs / 2))
 		{
-			std::cout << "\033[1;31mMakafich\n";
-			size_t	i = 0;
-			std::cout << "\033[1;32mrest pend: ";
-			while (i < pend.size())
-			{
-				std::cout << pend[i] << " ";
-				i++;
-			}
-			std::cout << "\033[0m\n";
+			// std::cout << "\033[1;31mMakafich\n";
+			// size_t	i = 0;
+			// std::cout << "\033[1;32mrest pend: ";
+			// while (i < pend.size())
+			// {
+			// 	std::cout << pend[i] << " ";
+			// 	i++;
+			// }
+			// std::cout << "\033[0m\n";
 			// int pos = lower_bound(main, pend.back(), pairs, range);
 			// std::cout << "pos: " << pos << "\n";
-			i = 0;
-			while (i < pend.size())
+			// i = 0;
+			// while (i < pend.size())
+			// {
+			// 	int pos = lower_bound(main, pend.back(), pairs, range);
+			// 	main.insert(main.begin() + pos, pend[i]);
+			// 	i++;
+			// }
+			while (!pend.empty())
 			{
-				int pos = lower_bound(main, pend.back(), pairs, range);
-				main.insert(main.begin() + pos, pend[i]);
-				i++;
+				int pos = lower_bound(main, pend[pairs / 2 - 1], pairs, range);
+				// std::cout << "pos: " << pos << "\n";
+				main.insert(main.begin() + pos, pend.begin(), pend.begin() + (pairs / 2));
+				pend.erase(pend.begin(), pend.begin() + (pairs / 2));
 			}
 			// main.insert(main.begin() + pos, pend.begin(), pend.end());
 			break;
@@ -264,14 +274,16 @@ void	PmergeMe::applayJacobsthal()
 		int j = 0;
 		while ((size_t)i < pend.size() && j < n_insertion)
 		{
-			indexs.push_front((pairs / 2 - 1) + i);
+			// indexs.push_front((pairs / 2 - 1) + i);
+			indexs.insert(indexs.begin(), (pairs / 2 - 1) + i);
 			i += pairs / 2;
 			j++;
 		}
 		i = 0;
 		while (i < n_insertion && (size_t)n_insertion < pend.size())
 		{
-			std::cout << "index: " << pend[indexs[i]] << "\n";
+			// std::cout << "===========> i: " << i << "\n";
+			// std::cout << "index: " << pend[indexs[i]] << "\n";
 			int pos = lower_bound(main, pend[indexs[i]], pairs, range);
 			std::vector<int>::iterator start = pend.begin() + ((indexs[i] - pairs / 2) + 1);
 			std::vector<int>::iterator end = pend.begin() + indexs[i] + 1;
@@ -284,15 +296,14 @@ void	PmergeMe::applayJacobsthal()
 		k++;
 	}
 	main.insert(main.end(), rest.begin(), rest.end());
-	size_t j = 0;
-	std::cout << "update main: ";
-	while ((size_t)j < main.size())
-	{
-		std::cout << main[j] << " ";
-		j++;
-	}
-	std::cout << "\n";
-	//!	update data
+	// size_t j = 0;
+	// std::cout << "update main: ";
+	// while ((size_t)j < main.size())
+	// {
+	// 	std::cout << main[j] << " ";
+	// 	j++;
+	// }
+	// std::cout << "\n";
 	data = main;
 	pend.clear();
 	main.clear();

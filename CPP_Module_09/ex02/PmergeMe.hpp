@@ -6,6 +6,8 @@
 #include <vector>
 #include <deque>
 #include <cmath>
+#include <ctime>
+
 
 class PmergeMe
 {
@@ -13,9 +15,8 @@ class PmergeMe
 		std::vector<int>	data;
 		std::vector<int>	main;
 		std::vector<int>	pend;
-		std::deque<int>		rest;
+		std::vector<int>	rest;
 		int					pairs;
-		int					maxPairsSize;
 	public:
 		PmergeMe();
 		~PmergeMe();
@@ -23,6 +24,7 @@ class PmergeMe
 		PmergeMe&	operator=(const PmergeMe& obj);
 		int			getPairs() const;
 		size_t		getSizeOfData() const;
+		std::vector<int>	getData() const;
 		void		isValidArgs(int ac, char **av);
 		void		swapPairs();
 		void		insertPend();
