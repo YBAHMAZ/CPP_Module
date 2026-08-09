@@ -13,9 +13,10 @@ int main(int ac, char **av)
 		return (std::cerr << "Error: 'data | value' not found\n", 1);
 	BitcoinExchange btc;
 	btc.readDataBase();
-	while (!std::getline(readFile, line).eof())
+	while (std::getline(readFile, line))
 	{
-		try {
+		try
+		{
 			btc.parseLine(line);
 			btc.displayResult();
 		}

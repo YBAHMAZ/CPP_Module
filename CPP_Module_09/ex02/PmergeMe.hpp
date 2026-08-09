@@ -95,13 +95,7 @@ void	PmergeMe<T>::swapPairs()
 	{
 		size_t pos1 = (pairs / 2 - 1) + i;
 		size_t pos2 = (pairs - 1) + i;
-		if (pairs == 2 && i+1 < data.size() && data[i] > data[i+1])
-		{
-			int tmp = data[i];
-			data[i] = data[i+1];
-			data[i+1] = tmp;
-		}
-		else if (pos2 < data.size() && data[pos1] > data[pos2])
+		if (pos2 < data.size() && data[pos1] > data[pos2])
 		{
 			typename T::iterator first = data.begin() + pos1 + 1;
 			typename T::iterator last = first + (pairs / 2);

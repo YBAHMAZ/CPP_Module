@@ -100,7 +100,7 @@ void BitcoinExchange::parseLine(std::string line)
 	if (std::count(line.begin(), line.end(), ' ') != 2)
 		throw ("bad input");
 	size_t p = line.find(" | ");
-	if (p != 10 || !isdigit(line[p-1]))
+	if (p != 10 || !isdigit(line[p-1]) || !isdigit(line[p+3]))
 		throw ("bad input");
 	this->date = line.substr(0, p);
 	checkDate(this->date);
@@ -109,8 +109,12 @@ void BitcoinExchange::parseLine(std::string line)
 
 void BitcoinExchange::displayResult()
 {
+	if (DB.begin()->first > date)
+		throw std::runtime_error("invalid date");
 	std::map<std::string, float>::iterator it = DB.lower_bound(date);
-	if (date != it->first)
+	if (it == DB.end())
+		--it;
+	else if (date != it->first)
 		--it;
 	std::cout << date << " => " << value << " = " << it->second * value << "\n";
 }
