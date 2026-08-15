@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <sstream>
+#include <algorithm>
 #include <vector>
 #include <deque>
 #include <cmath>
@@ -177,41 +178,20 @@ void	PmergeMe<T>::insertMain()
 	}
 }
 
-// template <typename T>
-// int	lower_bound(T main, int target, int pairs, int range)
-// {
-// 	//std::cout << "\033[1;34m*****************\n\033[0m";
-// 	T nbrs;
-// 	int i = 0;
-// 	size_t j = 0;
-// 	//std::cout << "nbrs Kbar: ";
-// 	while (i < range && j < main.size())
-// 	{
-// 		nbrs.push_back(main[(pairs / 2 - 1) + j]);
-// 		//std::cout << nbrs[i] << " ";
-// 		j += pairs / 2;
-// 		i++;
-// 	}
-// 	//std::cout << "\n";
-// 	typename T::iterator it = std::lower_bound(nbrs.begin(), nbrs.end(), target);
-// 	//std::cout << "pos: " << (it - nbrs.begin()) + pairs / 2 << "\n";
-// 	return ((it - nbrs.begin()) * (pairs / 2));
-// }
-
 template <typename T>
-size_t	lower_bound(T main, int nbr, int pairs, int range)
+int	binarySearch(T main, int target, int pairs, int range)
 {
-	size_t i = 0;
-	int j = 0;
-	while (i < main.size() && j < range)
+	T nbrs;
+	int i = 0;
+	size_t j = 0;
+	while (i < range && j < main.size())
 	{
-		int pos = (pairs / 2 - 1) + i;
-		if (nbr < main[pos])
-			return i;
-		j++;
-		i += pairs / 2;
+		nbrs.push_back(main[(pairs / 2 - 1) + j]);
+		j += pairs / 2;
+		i++;
 	}
-	return i;
+	typename T::iterator it = std::lower_bound(nbrs.begin(), nbrs.end(), target);
+	return ((it - nbrs.begin()) * (pairs / 2));
 }
 
 template <typename T>
@@ -228,7 +208,7 @@ void	PmergeMe<T>::applayJacobsthal()
 		{
 			while (!pend.empty())
 			{
-				int pos = lower_bound(main, pend[pairs / 2 - 1], pairs, range);
+				int pos = binarySearch(main, pend[pairs / 2 - 1], pairs, range);
 				main.insert(main.begin() + pos, pend.begin(), pend.begin() + (pairs / 2));
 				pend.erase(pend.begin(), pend.begin() + (pairs / 2));
 			}
@@ -245,7 +225,7 @@ void	PmergeMe<T>::applayJacobsthal()
 		i = 0;
 		while (i < n_insertion && (size_t)n_insertion < pend.size())
 		{
-			int pos = lower_bound(main, pend[indexs[i]], pairs, range);
+			int pos = binarySearch(main, pend[indexs[i]], pairs, range);
 			typename T::iterator start = pend.begin() + ((indexs[i] - pairs / 2) + 1);
 			typename T::iterator end = pend.begin() + indexs[i] + 1;
 			main.insert(main.begin() + pos, start, end);

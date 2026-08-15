@@ -4,12 +4,13 @@
 #include <iostream>
 #include <sstream>
 #include <list>
+#include <stack>
 #include <cstdlib>
 
 class RPN
 {
 	private:
-		std::list<double> data;
+		std::stack<double, std::list<double> >	data;
 	public:
 		RPN();
 		~RPN();

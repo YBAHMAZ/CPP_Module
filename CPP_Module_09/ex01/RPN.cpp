@@ -15,7 +15,7 @@ void	RPN::checkWord(std::string word, std::string op)
 		throw std::runtime_error("Error");
 	size_t index = op.find(word[0]);
 	if (isdigit(word[0]))
-		data.push_back(n);
+		data.push(n);
 	else if (index != -1UL)
 		calculate(index);
 	else
@@ -27,29 +27,29 @@ void	RPN::calculate(int index)
 	if (data.size() <= 1)
 		throw std::runtime_error("Error");
 	void (RPN::*p[])(double&, double&) = {&RPN::add, &RPN::sub, &RPN::mul, &RPN::div};
-	double n1 = data.back();
-	data.pop_back();
-	double n2 = data.back();
-	data.pop_back();
+	double n1 = data.top();
+	data.pop();
+	double n2 = data.top();
+	data.pop();
 	(this->*p[index])(n1, n2);
 }
 
 
-void	RPN::add(double& n1, double& n2) { data.push_back(n2 + n1); }
+void	RPN::add(double& n1, double& n2) { data.push(n2 + n1); }
 
-void	RPN::sub(double& n1, double& n2) { data.push_back(n2 - n1); }
+void	RPN::sub(double& n1, double& n2) { data.push(n2 - n1); }
 
-void	RPN::mul(double& n1, double& n2) { data.push_back(n2 * n1); }
+void	RPN::mul(double& n1, double& n2) { data.push(n2 * n1); }
 
 void	RPN::div(double& n1, double& n2) {
 	if (!n1)
 		throw std::runtime_error("Error");
-	data.push_back(n2 / n1);
+	data.push(n2 / n1);
 }
 
 void	RPN::showOutput()
 {
 	if (data.size() != 1)
 		throw std::runtime_error("Error");
-	std::cout << data.back() << "\n";
+	std::cout << data.top() << "\n";
 }
