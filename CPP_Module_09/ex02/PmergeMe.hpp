@@ -177,6 +177,27 @@ void	PmergeMe<T>::insertMain()
 	}
 }
 
+// template <typename T>
+// int	lower_bound(T main, int target, int pairs, int range)
+// {
+// 	//std::cout << "\033[1;34m*****************\n\033[0m";
+// 	T nbrs;
+// 	int i = 0;
+// 	size_t j = 0;
+// 	//std::cout << "nbrs Kbar: ";
+// 	while (i < range && j < main.size())
+// 	{
+// 		nbrs.push_back(main[(pairs / 2 - 1) + j]);
+// 		//std::cout << nbrs[i] << " ";
+// 		j += pairs / 2;
+// 		i++;
+// 	}
+// 	//std::cout << "\n";
+// 	typename T::iterator it = std::lower_bound(nbrs.begin(), nbrs.end(), target);
+// 	//std::cout << "pos: " << (it - nbrs.begin()) + pairs / 2 << "\n";
+// 	return ((it - nbrs.begin()) * (pairs / 2));
+// }
+
 template <typename T>
 size_t	lower_bound(T main, int nbr, int pairs, int range)
 {
