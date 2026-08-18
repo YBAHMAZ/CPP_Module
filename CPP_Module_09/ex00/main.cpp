@@ -4,7 +4,7 @@ int main(int ac, char **av)
 {
 	std::string line;
 	if (ac != 2)
-		return (std::cerr << "Error: could not open file.\n", 1);
+		return (std::cerr << "Error: must be one argument\n", 1);
 	std::ifstream	readFile(av[1]);
 	if (!readFile.is_open())
 		return (std::cerr << "Error: [" << av[1] << "]" << " not found\n", 1);
