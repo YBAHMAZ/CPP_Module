@@ -22,6 +22,8 @@ void	BitcoinExchange::readDataBase()
 	if (!readF.is_open())
 		throw std::runtime_error("file not found");
 	std::getline(readF, line);
+	if (line != "date,exchange_rate")
+		throw std::runtime_error("'date,exchange_rate' not found");
 	while (!getline(readF, line).eof())
 	{
 		size_t	c = line.find(',');

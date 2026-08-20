@@ -7,12 +7,20 @@ int main(int ac, char **av)
 		return (std::cerr << "Error: must be one argument\n", 1);
 	std::ifstream	readFile(av[1]);
 	if (!readFile.is_open())
-		return (std::cerr << "Error: [" << av[1] << "]" << " not found\n", 1);
+		return (std::cerr << "Error: file not found\n", 1);
 	std::getline(readFile, line);
 	if (line != "date | value")
 		return (std::cerr << "Error: 'data | value' not found\n", 1);
 	BitcoinExchange btc;
-	btc.readDataBase();
+	try
+	{
+		btc.readDataBase();
+	}
+	catch(std::exception& e)
+	{
+		std::cerr << "Error: " << e.what() << '\n';
+		return 1;
+	}
 	while (std::getline(readFile, line))
 	{
 		try
